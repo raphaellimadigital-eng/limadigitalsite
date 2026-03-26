@@ -1,0 +1,314 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Lima Digital</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;600;700;900&family=Rajdhani:wght@400;500;600&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --ld-cyan: #0ea5e9;
+            --blue-bg: #07152e;
+            --blue-bg-dark: #030b1a;
+            --white: #ffffff;
+            --orange-1: #fd644f;
+            --orange-2: #f28e26;
+            --whatsapp: #25d366;
+            --whatsapp-dark: #128c7e;
+            --text-light: #eaf6ff;
+            --panel: rgba(8, 24, 52, 0.65);
+            --line: rgba(14, 165, 233, 0.18);
+        }
+
+        body {
+            font-family: 'Rajdhani', 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            margin: 0;
+            padding: 0;
+            background:
+                radial-gradient(circle at 15% 20%, rgba(14, 165, 233, 0.18) 0%, transparent 35%),
+                radial-gradient(circle at 85% 10%, rgba(242, 142, 38, 0.14) 0%, transparent 28%),
+                linear-gradient(180deg, var(--blue-bg) 0%, var(--blue-bg-dark) 100%);
+            color: var(--text-light);
+            position: relative;
+            overflow-x: hidden;
+        }
+
+        body::before {
+            content: "";
+            position: fixed;
+            inset: 0;
+            pointer-events: none;
+            background-image:
+                linear-gradient(var(--line) 1px, transparent 1px),
+                linear-gradient(90deg, var(--line) 1px, transparent 1px);
+            background-size: 28px 28px;
+            opacity: 0.45;
+            z-index: -1;
+        }
+
+        header {
+            background:
+                linear-gradient(120deg, rgba(14, 165, 233, 0.22) 0%, rgba(3, 7, 18, 0.7) 70%),
+                linear-gradient(180deg, rgba(7, 21, 46, 0.92) 0%, rgba(3, 11, 26, 0.92) 100%);
+            color: var(--white);
+            padding: 42px 20px 34px;
+            text-align: center;
+            border-bottom: 1px solid rgba(14, 165, 233, 0.35);
+            box-shadow: 0 0 30px rgba(14, 165, 233, 0.2);
+        }
+
+        header h1 {
+            margin: 0;
+            font-family: 'Orbitron', sans-serif;
+            font-size: 2.85rem;
+            font-weight: 900;
+            letter-spacing: 3px;
+            text-transform: uppercase;
+            text-shadow: 0 0 18px rgba(14, 165, 233, 0.8), 0 0 40px rgba(14, 165, 233, 0.4);
+        }
+
+        header p {
+            margin: 8px 0 0;
+            font-size: 1rem;
+            opacity: 0.9;
+            letter-spacing: 0.6px;
+        }
+
+        nav {
+            background: rgba(5, 16, 35, 0.72);
+            backdrop-filter: blur(7px);
+            padding: 14px;
+            text-align: center;
+            border-bottom: 1px solid rgba(14, 165, 233, 0.25);
+        }
+
+        nav a {
+            color: var(--white);
+            margin: 0 8px;
+            text-decoration: none;
+            font-family: 'Rajdhani', sans-serif;
+            font-weight: 600;
+            font-size: 1rem;
+            letter-spacing: 1.5px;
+            text-transform: uppercase;
+            padding: 8px 14px;
+            border-radius: 999px;
+            border: 1px solid transparent;
+            transition: all 0.25s ease;
+        }
+
+        nav a:hover {
+            background: rgba(14, 165, 233, 0.2);
+            border-color: rgba(14, 165, 233, 0.35);
+            box-shadow: 0 0 12px rgba(14, 165, 233, 0.35);
+        }
+
+        section {
+            max-width: 1080px;
+            margin: 18px auto;
+            padding: 44px 20px;
+            text-align: center;
+        }
+
+        .panel {
+            background: var(--panel);
+            border: 1px solid rgba(14, 165, 233, 0.24);
+            border-radius: 18px;
+            box-shadow: 0 15px 30px rgba(2, 8, 23, 0.35), inset 0 0 30px rgba(14, 165, 233, 0.05);
+            backdrop-filter: blur(4px);
+        }
+
+        h2 {
+            color: var(--white);
+            margin-bottom: 14px;
+            font-family: 'Orbitron', sans-serif;
+            font-size: 1.6rem;
+            font-weight: 700;
+            letter-spacing: 2px;
+            text-shadow: 0 0 10px rgba(14, 165, 233, 0.5);
+        }
+
+        #sobre p,
+        #contato p {
+            max-width: 760px;
+            margin: 10px auto;
+            line-height: 1.55;
+            color: #d9ebff;
+        }
+
+        .services {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 22px;
+            margin-top: 14px;
+        }
+
+        .service {
+            background: linear-gradient(180deg, rgba(8, 23, 48, 0.95) 0%, rgba(5, 16, 35, 0.95) 100%);
+            color: var(--text-light);
+            padding: 24px 22px;
+            border-radius: 14px;
+            width: 260px;
+            box-shadow: 0 10px 24px rgba(2, 12, 34, 0.35);
+            border: 1px solid rgba(14, 165, 233, 0.3);
+            border-top: 3px solid var(--ld-cyan);
+            transition: transform 0.25s ease, box-shadow 0.25s ease;
+        }
+
+        .service:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 14px 26px rgba(14, 165, 233, 0.2);
+        }
+
+        .service h3 {
+            margin-top: 0;
+            margin-bottom: 10px;
+            font-family: 'Rajdhani', sans-serif;
+            font-size: 1.2rem;
+            font-weight: 600;
+            letter-spacing: 1px;
+        }
+
+        .service p {
+            margin: 0;
+            color: #bfdbfe;
+            line-height: 1.45;
+        }
+
+        .service.drone {
+            border-color: rgba(14, 165, 233, 0.48);
+            border-top-color: var(--ld-cyan);
+            background: linear-gradient(180deg, rgba(9, 30, 60, 0.95) 0%, rgba(5, 17, 35, 0.95) 100%);
+            box-shadow: 0 10px 24px rgba(14, 165, 233, 0.28);
+        }
+
+        .service.drone h3 {
+            color: #7dd3fc;
+            text-shadow: 0 0 12px rgba(14, 165, 233, 0.45);
+        }
+
+        .service.drone p {
+            color: #cfe9ff;
+        }
+
+        .contact-links {
+            margin-top: 14px;
+            display: flex;
+            justify-content: center;
+            gap: 12px;
+            flex-wrap: wrap;
+        }
+
+        #contato a {
+            display: inline-block;
+            color: var(--white);
+            text-decoration: none;
+            padding: 10px 18px;
+            border-radius: 999px;
+            font-weight: bold;
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            transition: transform 0.2s ease, box-shadow 0.2s ease;
+        }
+
+        #contato a.btn-whatsapp {
+            background: linear-gradient(120deg, var(--whatsapp), var(--whatsapp-dark));
+            box-shadow: 0 8px 18px rgba(37, 211, 102, 0.3);
+        }
+
+        #contato a.btn-whatsapp:hover {
+            box-shadow: 0 10px 20px rgba(37, 211, 102, 0.45);
+        }
+
+        #contato a.btn-link {
+            background: linear-gradient(120deg, #0284c7, var(--ld-cyan));
+            box-shadow: 0 8px 18px rgba(14, 165, 233, 0.3);
+        }
+
+        #contato a:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 10px 20px rgba(14, 165, 233, 0.45);
+        }
+
+        footer {
+            background: rgba(3, 10, 22, 0.9);
+            color: var(--white);
+            text-align: center;
+            padding: 18px;
+            margin-top: 16px;
+            border-top: 1px solid rgba(14, 165, 233, 0.24);
+        }
+
+        @media (max-width: 768px) {
+            header h1 {
+                font-size: 1.8rem;
+            }
+
+            section {
+                padding: 36px 16px;
+            }
+
+            .service {
+                width: 100%;
+                max-width: 320px;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <h1>Lima Digital 🚁</h1>
+        <p>Estratégia, criatividade e conteúdo visual para marcas que querem crescer no digital.</p>
+    </header>
+
+    <nav>
+        <a href="#sobre">Sobre</a>
+        <a href="#servicos">Serviços</a>
+        <a href="#contato">Contato</a>
+    </nav>
+
+    <section id="sobre" class="panel">
+        <h2>Quem Somos</h2>
+        <p>A Lima Digital ajuda empresas e profissionais a se posicionarem melhor na internet com planejamento, conteúdo e identidade visual forte.</p>
+        <p>Unimos Social Media, Design e captação com Drone para criar uma comunicação completa, profissional e focada em resultado.</p>
+    </section>
+
+    <section id="servicos" class="panel">
+        <h2>Nossos Serviços</h2>
+        <p>Você recebe uma solução prática: estratégia para atrair clientes, design para fortalecer a marca e vídeos/fotos que valorizam o seu negócio.</p>
+        <div class="services">
+            <div class="service">
+                <h3>📈 Social Media</h3>
+                <p>Planejamento, criação e gestão de conteúdo para aumentar alcance, engajamento e conversão nas redes sociais.</p>
+            </div>
+            <div class="service">
+                <h3>💻 Design</h3>
+                <p>Identidade visual e materiais profissionais para transmitir confiança e destacar sua marca no mercado.</p>
+            </div>
+            <div class="service drone">
+                <h3>🚁 Drone</h3>
+                <p>Imagens e vídeos aéreos em alta qualidade para apresentar seu espaço, evento ou projeto com impacto.</p>
+            </div>
+        </div>
+    </section>
+
+    <section id="contato" class="panel">
+        <h2>Fale Conosco</h2>
+        <p>📍 Rio de Janeiro e região</p>
+        <p>📩 raphaellima.digital@gmail.com</p>
+        <p>Tem um projeto? Chame no WhatsApp e receba um atendimento rápido.</p>
+        <div class="contact-links">
+            <a class="btn-whatsapp" href="https://wa.me/5521999999999?text=Ol%C3%A1%20Lima%20Digital!%20Quero%20um%20or%C3%A7amento." target="_blank">Chamar no WhatsApp</a>
+            <a class="btn-link" href="https://keepo.io/limadigital" target="_blank">Ver nosso link</a>
+        </div>
+    </section>
+
+    <footer>
+        <p>&copy; 2026 Lima Digital - Todos os direitos reservados</p>
+    </footer>
+
+</body>
+</html>
